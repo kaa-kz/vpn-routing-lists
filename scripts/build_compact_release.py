@@ -48,7 +48,8 @@ def main():
     for k in ('DirectSites','ProxySites','DirectIp','ProxyIp'): h[k]=list(dict.fromkeys(h.get(k,[])))
     assert h['RouteOrder']=='block-proxy-direct' and not any('zonafilm.ru' in s.lower() for s in h['ProxySites']+h['DirectSites'])
     raw=json.dumps(h,ensure_ascii=False,indent=4).encode('utf-8')
-    (out/'happ.txt').write_text('happ://routing/add/'+base64.b64encode(raw).decode('ascii')+'\n',encoding='utf-8')
+    # Approved 2.7.0 artifact ends in CRLF; keep identical bytes on every OS.
+    (out/'happ.txt').write_bytes(b'happ://routing/add/'+base64.b64encode(raw)+b'\r\n')
     m={'version':a.version,'architecture':'compact-rule-set','shadowrocket_lines':len(t.splitlines()),'manual_source':len(manual),'manual_emitted':len(emitted),'manual_covered':len(covered),'manual_overridden':len(over),'server_block_version':sm['version'],'explicit_zonafilm':False}
     (out/'profile-manifest.json').write_text(json.dumps(m,indent=2)+'\n',encoding='utf-8'); print(json.dumps(m,indent=2))
 
