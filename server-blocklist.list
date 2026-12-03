@@ -1,3 +1,4 @@
+DOMAIN-SUFFIX,12ce.com
 DOMAIN-SUFFIX,1917live.red
 DOMAIN-SUFFIX,24h.tv
 DOMAIN-SUFFIX,2gis.ae
@@ -72,7 +73,9 @@ DOMAIN-SUFFIX,atomyze.tech
 DOMAIN-SUFFIX,attachmy.com
 DOMAIN-SUFFIX,autoru.me
 DOMAIN-SUFFIX,aviasales.com
+DOMAIN-SUFFIX,avito.com
 DOMAIN-SUFFIX,avito.st
+DOMAIN-SUFFIX,avito.tech
 DOMAIN-SUFFIX,avs.io
 DOMAIN-SUFFIX,baltnews.com
 DOMAIN-SUFFIX,baltnews.lt
@@ -93,6 +96,7 @@ DOMAIN-SUFFIX,botmechanic.io
 DOMAIN-SUFFIX,bps-sberbank.by
 DOMAIN-SUFFIX,browseraudit.com
 DOMAIN-SUFFIX,browserleaks.com
+DOMAIN-SUFFIX,browserleaks.io
 DOMAIN-SUFFIX,browserleaks.org
 DOMAIN-SUFFIX,browserscan.org
 DOMAIN-SUFFIX,cabconnect.org
@@ -166,6 +170,7 @@ DOMAIN-SUFFIX,dns.google
 DOMAIN-SUFFIX,dns0.eu
 DOMAIN-SUFFIX,dnscheck.tools
 DOMAIN-SUFFIX,dnsleak.com
+DOMAIN-SUFFIX,dnsleak.pwnsy.com
 DOMAIN-SUFFIX,dnsleaktest.com
 DOMAIN-SUFFIX,dodois.com
 DOMAIN-SUFFIX,dodois.io
@@ -290,6 +295,7 @@ DOMAIN-SUFFIX,ip-api.com
 DOMAIN-SUFFIX,ip-api.io
 DOMAIN-SUFFIX,ip-check-perf.radar.cloudflare.com
 DOMAIN-SUFFIX,ip-check.info
+DOMAIN-SUFFIX,ip-lookup.net
 DOMAIN-SUFFIX,ip.360.cn
 DOMAIN-SUFFIX,ip.anysrc.net
 DOMAIN-SUFFIX,ip.appspot.com
@@ -315,6 +321,7 @@ DOMAIN-SUFFIX,ipcheck.ing
 DOMAIN-SUFFIX,ipchicken.com
 DOMAIN-SUFFIX,ipconfig.io
 DOMAIN-SUFFIX,ipdata.co
+DOMAIN-SUFFIX,ipdet.app
 DOMAIN-SUFFIX,ipecho.net
 DOMAIN-SUFFIX,ipfind.io
 DOMAIN-SUFFIX,ipfinder.io
@@ -677,6 +684,7 @@ DOMAIN-SUFFIX,servercore.uz
 DOMAIN-SUFFIX,servicepipe.tech
 DOMAIN-SUFFIX,sfunpay.com
 DOMAIN-SUFFIX,shedevrum.ai
+DOMAIN-SUFFIX,shedevrum.com
 DOMAIN-SUFFIX,shop-rt.com
 DOMAIN-SUFFIX,showip.net
 DOMAIN-SUFFIX,showmyip.com
@@ -805,6 +813,7 @@ DOMAIN-SUFFIX,unidraw.io
 DOMAIN-SUFFIX,unirest.tech
 DOMAIN-SUFFIX,userapi.com
 DOMAIN-SUFFIX,usocial.pro
+DOMAIN-SUFFIX,vigo.tech
 DOMAIN-SUFFIX,vimu.tv
 DOMAIN-SUFFIX,viqeo.tv
 DOMAIN-SUFFIX,viqeotv.com
@@ -847,9 +856,11 @@ DOMAIN-SUFFIX,vmailru.net
 DOMAIN-SUFFIX,vokrug.tv
 DOMAIN-SUFFIX,volganet.net
 DOMAIN-SUFFIX,vpnapi.io
+DOMAIN-SUFFIX,vpnleakcheck.com
 DOMAIN-SUFFIX,vscale.blog
 DOMAIN-SUFFIX,vscale.io
 DOMAIN-SUFFIX,vtb-direct.com
+DOMAIN-SUFFIX,vtb.com
 DOMAIN-SUFFIX,vtbglobalperspectives.com
 DOMAIN-SUFFIX,warehouse.domains
 DOMAIN-SUFFIX,watchingthehawks.com
@@ -924,6 +935,7 @@ DOMAIN-SUFFIX,xn--h1ao.site
 DOMAIN-SUFFIX,xn--p1acf
 DOMAIN-SUFFIX,xn--p1ai
 DOMAIN-SUFFIX,ya.cc
+DOMAIN-SUFFIX,yadi.sk
 DOMAIN-SUFFIX,yads.tech
 DOMAIN-SUFFIX,yandex
 DOMAIN-SUFFIX,yandex-bank.net
@@ -949,6 +961,7 @@ DOMAIN-SUFFIX,yandex.kg
 DOMAIN-SUFFIX,yandex.kz
 DOMAIN-SUFFIX,yandex.lt
 DOMAIN-SUFFIX,yandex.lv
+DOMAIN-SUFFIX,yandex.market
 DOMAIN-SUFFIX,yandex.md
 DOMAIN-SUFFIX,yandex.mobi
 DOMAIN-SUFFIX,yandex.net
@@ -956,6 +969,7 @@ DOMAIN-SUFFIX,yandex.org
 DOMAIN-SUFFIX,yandex.pl
 DOMAIN-SUFFIX,yandex.st
 DOMAIN-SUFFIX,yandex.sx
+DOMAIN-SUFFIX,yandex.taxi
 DOMAIN-SUFFIX,yandex.tj
 DOMAIN-SUFFIX,yandex.tm
 DOMAIN-SUFFIX,yandex.tr
