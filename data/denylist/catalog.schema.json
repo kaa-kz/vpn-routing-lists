@@ -1,0 +1,391 @@
+{
+  "$schema": "<REDACTED>",
+  "$id": "vpn-central-denylist/v1",
+  "x-document-version": "1.1.0",
+  "x-updated-at": "2026-08-20T17:34:20+03:00",
+  "x-status": "unified_common_policy_no_server_selector_overrides",
+  "x-change-history": [
+    {
+      "updated_at": "2026-08-16T19:18:00+03:00",
+      "version": "1.0.0",
+      "status": "architecture_ready_not_released",
+      "change": "Создана схема канонической denylist базы с match types, rule/set enable flags, global exceptions, dated BGP snapshots, server overrides, release contract и append-only history."
+    },
+    {
+      "updated_at": "2026-08-20T17:34:20+03:00",
+      "version": "1.1.0",
+      "status": "unified_common_policy_no_server_selector_overrides",
+      "change": "Server entries retain authorization/topology compatibility fields, but all selector add/disable arrays are constrained to empty. Policy content is common for every server."
+    }
+  ],
+  "title": "VPN Servers centralized denylist catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "catalog_version",
+    "updated_at",
+    "status",
+    "canonical",
+    "global_allow_exceptions",
+    "rule_sets",
+    "asn_bgp_snapshots",
+    "server_overrides",
+    "release_contract",
+    "safety_invariants",
+    "sources",
+    "change_history"
+  ],
+  "properties": {
+    "schema": {
+      "const": "vpn-central-denylist/v1"
+    },
+    "catalog_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timezone": {
+      "const": "Europe/Moscow"
+    },
+    "status": {
+      "type": "string"
+    },
+    "canonical": {
+      "const": true
+    },
+    "release_publication_requires_explicit_approval": {
+      "const": true
+    },
+    "defaults": {
+      "type": "object"
+    },
+    "policy_definitions": {
+      "type": "object"
+    },
+    "global_allow_exceptions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exception"
+      }
+    },
+    "rule_sets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ruleSet"
+      }
+    },
+    "asn_bgp_snapshots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/bgpSnapshot"
+      }
+    },
+    "server_overrides": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/serverOverride"
+      }
+    },
+    "release_contract": {
+      "type": "object"
+    },
+    "safety_invariants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "kind"
+        ]
+      }
+    },
+    "change_history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "updated_at",
+          "version",
+          "status",
+          "change"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "matchType": {
+      "enum": [
+        "exact-domain",
+        "domain-suffix",
+        "ipv4-cidr",
+        "ipv6-cidr"
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "enabled",
+        "type",
+        "value"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "type": {
+          "$ref": "#/$defs/matchType"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "exception": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "enabled",
+        "editable",
+        "effective_from",
+        "type",
+        "value",
+        "server_policy",
+        "client_policy",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "editable": {
+          "type": "boolean"
+        },
+        "effective_from": {
+          "type": "string",
+          "format": "date"
+        },
+        "type": {
+          "$ref": "#/$defs/matchType"
+        },
+        "value": {
+          "type": "string"
+        },
+        "server_policy": {
+          "const": "SERVER_ALLOW"
+        },
+        "client_policy": {
+          "enum": [
+            "DIRECT",
+            "PROXY"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "ruleSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "enabled",
+        "status",
+        "server_policy",
+        "client_policy",
+        "description",
+        "rules"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string"
+        },
+        "server_policy": {
+          "const": "SERVER_BLOCK"
+        },
+        "client_policy": {
+          "const": "DIRECT"
+        },
+        "description": {
+          "type": "string"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        }
+      }
+    },
+    "bgpRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cidr",
+        "family",
+        "origin_asns",
+        "asn_holders",
+        "observed_services"
+      ],
+      "properties": {
+        "cidr": {
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "ipv4",
+            "ipv6"
+          ]
+        },
+        "origin_asns": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "asn_holders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observed_services": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "bgpSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "enabled",
+        "observed_at",
+        "source_ref",
+        "status",
+        "note",
+        "ranges"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "source_ref": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "ranges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bgpRange"
+          }
+        }
+      }
+    },
+    "serverOverride": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "enabled",
+        "denylist_allowed",
+        "disabled_set_ids",
+        "disabled_rule_ids",
+        "extra_allow_exception_ids",
+        "note"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "denylist_allowed": {
+          "type": "boolean"
+        },
+        "operator_hold": {
+          "type": "boolean"
+        },
+        "disabled_set_ids": {
+          "type": "array",
+          "maxItems": 0,
+          "items": {
+            "type": "string"
+          }
+        },
+        "disabled_rule_ids": {
+          "type": "array",
+          "maxItems": 0,
+          "items": {
+            "type": "string"
+          }
+        },
+        "extra_allow_exception_ids": {
+          "type": "array",
+          "maxItems": 0,
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

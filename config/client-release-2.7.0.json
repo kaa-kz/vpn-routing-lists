@@ -1,0 +1,18 @@
+{
+  "version": "2.7.0",
+  "timestamp": 1796284800,
+  "baseline_client_commit": "a90f2c587d9e4d5a78bd470d4455039189bef15d",
+  "baseline_geosite_sha256": "8e1177acad1be500d463b6124f69beda31392d2421f873e3dc2c992baee1a7e1",
+  "expected": {
+    "server-blocklist.list": "f81b00776b95cff49cf5cf9ba3f8f7003c7ffb9e2539deb630d6408158a1bf84",
+    "geosite.dat": "72cea2aa5676dd005355c758db1f3eeaa0ef86fcbce357b4de5e3d7043159d97",
+    "happ.txt": "d7f15dfb758cc9fd27fdf08173aae22b1e14091b263531f007e018a138b03b6d",
+    "shadowrocket.conf": "826f7b96587b15e0e26beb2a680a903c6039e2035e071cc4c5af8ef35f435e31",
+    "category-ru.list": "9f9f9436c92f5e9bdccb6cd2f02d2929d3908bc2bac251d5774af448c71004c2",
+    "category-bank-ru.list": "f289852b14a991f3828b68f2941c9c0eb473d27d59ca8d6abc297884bc8a1727",
+    "ru-blocked-cleaned.list": "64440d1c82bbb246670311b989767862f6d55cc8bd7db5981e4401658414bf3d",
+    "meta.list": "e467bb7ebcb5ef3d450dfd033c1c7432f5d706e719576d2f74e53a007297ce58",
+    "telegram.list": "a1a39e45b89ce8da3def2ed862bdeef0fa67acb9ca50ea3cb017b9a2dd4623d8",
+    "youtube.list": "860c910647590599ce51b9d985e2a3c2a9153b950852422ecd04eb865f9c2c8a"
+  }
+}

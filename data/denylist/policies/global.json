@@ -1,0 +1,21 @@
+{
+  "schema": "vpn-denylist-global-policy/v1",
+  "policy_id": "global-server-denylist",
+  "policy_version": "1.3.0",
+  "catalog_version": "1.14.0",
+  "current_operational_mode": "global",
+  "selection": {
+    "rule_sets": "all catalog rule_sets with enabled=true",
+    "rules": "all rules with enabled=true inside selected rule_sets",
+    "global_allow_exceptions": "all catalog global_allow_exceptions with enabled=true"
+  },
+  "overlay_default": null,
+  "build_offline": true,
+  "publication_requires_explicit_approval": true,
+  "notes": [
+    "This file selects the baseline; catalog remains selector authority.",
+    "RU-blocked SERVER_ALLOW is synchronized from the configured GitHub source as a reviewed local immutable snapshot; its domain-suffix exceptions precede broad server block roots.",
+    "No server-specific selector change is implied; upload and deployment require a separate explicit command."
+  ],
+  "updated_at": "2026-12-03T00:00:00+03:00"
+}

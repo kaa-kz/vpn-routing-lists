@@ -1,0 +1,97 @@
+{
+  "schema": "vpn-stun-endpoint-candidate-policy/v1",
+  "status": "proposed_not_activated",
+  "server_id": "example",
+  "table": "vpn_stun_endpoints",
+  "bridge": "vpn0",
+  "forward_interfaces": [
+    "vpn0"
+  ],
+  "hook_priority": 5,
+  "stale_grace_seconds": 0,
+  "allowed_ports": [
+    3478,
+    19302
+  ],
+  "state_root": "/var/lib/vpn-stun",
+  "install_root": "/opt/vpn-stun",
+  "runtime_config_path": "/opt/vpn-stun/data/denylist/stun-endpoints/policy.json",
+  "unit_prefix": "vpn-stun",
+  "activation": {
+    "enabled": false,
+    "approval_sha256": null
+  },
+  "max_history_snapshots": 128,
+  "inputs": {
+    "catalog": {
+      "path": "data/denylist/stun-endpoints/catalog.json",
+      "sha256": "189e26b779b0c4f2d6e4d0ab369b0efdb73ded216f5db675404c9522bfdcf577"
+    },
+    "domains": {
+      "path": "data/denylist/releases/2.7.0/example/domains.txt",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "allow": {
+      "path": "data/denylist/releases/2.7.0/example/allow-exceptions.txt",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "scheduler": {
+    "min_interval_seconds": 5,
+    "max_interval_seconds": 300,
+    "refresh_fraction": 0.5,
+    "retry_initial_seconds": 5,
+    "retry_max_seconds": 60,
+    "max_attempts_per_hour": 720,
+    "max_queries_per_hour": 5760,
+    "safety_margin_seconds": 3,
+    "collection_overhead_seconds": 2,
+    "history_limit": 128,
+    "retain_runs": 64,
+    "max_disk_bytes": 134217728,
+    "max_events": 256,
+    "rollback_seconds": 120,
+    "health_interval_seconds": 86400
+  },
+  "public_addresses": [
+    "192.0.2.10"
+  ],
+  "excluded_cidrs": [
+    "1.1.1.1/32",
+    "1.0.0.1/32",
+    "8.8.8.8/32",
+    "8.8.4.4/32",
+    "2606:4700:4700::1111/128",
+    "2606:4700:4700::1001/128",
+    "2001:4860:4860::8888/128",
+    "2001:4860:4860::8844/128",
+    "192.0.2.10/32"
+  ],
+  "resolvers": [
+    "google",
+    "cloudflare"
+  ],
+  "query_types": [
+    "A",
+    "AAAA"
+  ],
+  "request_timeout_seconds": 5,
+  "max_response_bytes": 262144,
+  "max_records_per_response": 64,
+  "max_cname_depth": 8,
+  "max_addresses_per_endpoint_family": 16,
+  "max_snapshot_age_seconds": 86400,
+  "max_stale_seconds": 3600,
+  "allow_empty_family": false,
+  "notes": "Disabled template only; replace documentation address/interface and bind full per-server release, then compute actual byte pins after authorization. Never install example unchanged.",
+  "resolver_transport": {
+    "google": {
+      "mode": "ip_san",
+      "connect_ip": "8.8.8.8"
+    },
+    "cloudflare": {
+      "mode": "ip_san",
+      "connect_ip": "1.1.1.1"
+    }
+  }
+}

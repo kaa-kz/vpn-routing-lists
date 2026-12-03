@@ -1,0 +1,4 @@
+{
+  "policy": "../policy.example.json",
+  "purpose": "Offline fixture only. Linux requires explicit pinned server config."
+}

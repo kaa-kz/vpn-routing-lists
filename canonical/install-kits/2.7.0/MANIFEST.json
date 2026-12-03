@@ -1,0 +1,167 @@
+{
+  "schema": "vpn-server-install-common/v1",
+  "release": "2.7.0",
+  "status": "prepared_unbound",
+  "canonical_catalog_sha256": "7d73d4eed3190eb78f92443bbf6623e98a561a76ac7d078e8e08a8ad0753af20",
+  "global_policy_sha256": "e6304644f45c62d472bd9ad86049c51e49e2fb03df38ac92e4e54c1772dc206c",
+  "cpu_quota": "40%",
+  "public_scope": "Common scripts/schema/catalog/unbound payload/templates only. Canonical provenance labels preserved; no access adapters or server-specific runtime policy.",
+  "files": {
+    "data/denylist/additions-2.7.0.json": {
+      "sha256": "557f2dd8af8e7c18a1cee6128afdb0121437fad2c59420e5e6a941c3612dbb5f",
+      "bytes": 2402
+    },
+    "data/denylist/catalog.json": {
+      "sha256": "7d73d4eed3190eb78f92443bbf6623e98a561a76ac7d078e8e08a8ad0753af20",
+      "bytes": 11878744
+    },
+    "data/denylist/catalog.schema.json": {
+      "sha256": "875b7225ad912912af2607d88c891fccb54314da8609dca9fb5ba1da1019cab7",
+      "bytes": 8330
+    },
+    "data/denylist/policies/global.json": {
+      "sha256": "e6304644f45c62d472bd9ad86049c51e49e2fb03df38ac92e4e54c1772dc206c",
+      "bytes": 985
+    },
+    "data/denylist/policies/server-overlay.schema.json": {
+      "sha256": "b49c04cb3eb98791b2e5a73d214805b7051c5742b452f2a74b0682b93f1c09db",
+      "bytes": 1386
+    },
+    "data/denylist/releases/2.7.0/common/allow-exceptions.txt": {
+      "sha256": "a08675b4e802476cd467451f991e9c13364ab0c406c249cf218ab9ce408a528f",
+      "bytes": 770341
+    },
+    "data/denylist/releases/2.7.0/common/domains.txt": {
+      "sha256": "e1148a5cf7809a1d8bc272fa1b1774921b1a556ddba8eb8f46ecb31964f9a61c",
+      "bytes": 27222
+    },
+    "data/denylist/releases/2.7.0/common/ipv4-cidrs.txt": {
+      "sha256": "757f947ac526fbcba828d3569f1510ddcbbf60e9e8b59b6070257e12d1ee218a",
+      "bytes": 118
+    },
+    "data/denylist/releases/2.7.0/common/ipv6-cidrs.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "data/denylist/releases/2.7.0/common/karing-direct.rules.json": {
+      "sha256": "01c6cb737514ff50a17e2acbfde3ef808332f101e532723974b63f2d1674f4ce",
+      "bytes": 24516
+    },
+    "data/denylist/releases/2.7.0/common/karing-proxy.rules.json": {
+      "sha256": "8d295f0ea65ac078a4d5b2302f02c3e43e6ed0b4517768f3a122c4ae780cac15",
+      "bytes": 423422
+    },
+    "data/denylist/releases/2.7.0/common/local-acceptance-plan.json": {
+      "sha256": "35b1f5a38f629910b48331b8940d2fcb6cc1c63c42ccbea174c18d71b5aff613",
+      "bytes": 699
+    },
+    "data/denylist/releases/2.7.0/common/manifest.json": {
+      "sha256": "86af1a52b77375b83b46827a35f2f0a3b74f9537806eadba37f8731d9ab0c065",
+      "bytes": 1792820
+    },
+    "data/denylist/releases/2.7.0/common/method1-dnsmasq-blocked.conf": {
+      "sha256": "11f27a1ee8a76213a629e40e21828626df71aa95df389a3071bb9edf466d7e67",
+      "bytes": 21153
+    },
+    "data/denylist/releases/2.7.0/common/SHA256SUMS": {
+      "sha256": "d66ec80c043db56728797e4158cdc44051907cd3dc6d61f881b701e259719632",
+      "bytes": 583
+    },
+    "data/denylist/releases/2.7.0/common/shadowrocket.rules": {
+      "sha256": "3c0f31b5ee3a1496afe50d6a1d4abba21a62947e93704b009c385cfd9f863d0d",
+      "bytes": 599875
+    },
+    "data/denylist/releases/2.7.0/common/suricata.rules": {
+      "sha256": "39600ade7f7f1cbfde8deafcc3354d7942f2a52ddc69906ed5fea41ab6ae0b0d",
+      "bytes": 6618993
+    },
+    "data/denylist/stun-endpoints/catalog.json": {
+      "sha256": "189e26b779b0c4f2d6e4d0ab369b0efdb73ded216f5db675404c9522bfdcf577",
+      "bytes": 467
+    },
+    "data/denylist/stun-endpoints/catalog.schema.json": {
+      "sha256": "b6732ee8b4be4d13c031d65e58b1306451877fcf48b6dd3d3345666abf482986",
+      "bytes": 999
+    },
+    "data/denylist/stun-endpoints/policy.example.json": {
+      "sha256": "9a48811b7d2a8d8d88b6ed0de67ceed0e5d6659db21d20e4295e77878a725ac6",
+      "bytes": 2658
+    },
+    "data/denylist/stun-endpoints/policy.schema.json": {
+      "sha256": "a84f960e305e2ee3bfecf1c84152a24302e519ada18bebd3008f8702e1176540",
+      "bytes": 3618
+    },
+    "data/denylist/stun-endpoints/resolver-transport.example.json": {
+      "sha256": "616b1d2bc414f45f86b7483e17ef6efe7d7e4087a5ff48e09579f1178e0ad576",
+      "bytes": 155
+    },
+    "data/denylist/stun-endpoints/runtime/offline-default.json": {
+      "sha256": "8232c32499acfa8856f22e47a153e9c6f192ebdcd9239c6687ca2041b60ae6d3",
+      "bytes": 125
+    },
+    "data/denylist/stun-endpoints/runtime/vpn-stun-boot.service.in": {
+      "sha256": "a5dd7438681caeda1fcca238499b7e6ac356266b11345f9794c583acd1d86b24",
+      "bytes": 472
+    },
+    "data/denylist/stun-endpoints/runtime/vpn-stun-health.service.in": {
+      "sha256": "15a7680cafc8899136dddc535185ff583aa68f29b9657995b08043549dbb108c",
+      "bytes": 424
+    },
+    "data/denylist/stun-endpoints/runtime/vpn-stun-health.timer.in": {
+      "sha256": "4dd62f1d452b3dc8b882ad45d0edf486d5c879a5a8664c2156618b98957f8e42",
+      "bytes": 194
+    },
+    "data/denylist/stun-endpoints/runtime/vpn-stun-update.service.in": {
+      "sha256": "cd2d70546dab73f3679ecb8b99c688e770b1478c7bd3a9fa3115c6f8e7372a3e",
+      "bytes": 520
+    },
+    "data/denylist/stun-endpoints/runtime/vpn-stun-watchdog.service.in": {
+      "sha256": "abeade0f1dae66e64d326968175ecf78417971adb5205118bbc9a043d5a23c0a",
+      "bytes": 435
+    },
+    "data/denylist/stun-endpoints/runtime/vpn-stun-watchdog.timer.in": {
+      "sha256": "edb158cc6bab192ed95a1a25aec948fc253f54d19daf1b418893136d8705e39e",
+      "bytes": 221
+    },
+    "README.md": {
+      "sha256": "5911f3a42f9fb7630010564c1479158022e644b4a12db712b1b84c21ae5c2a2a",
+      "bytes": 3157
+    },
+    "scripts/denylist-server/apply-denylist-release.sh": {
+      "sha256": "a5b2d0da34f916b2fa65d01a04a18afab31ca250e77e5362e14e01c4ecf10804",
+      "bytes": 19139
+    },
+    "scripts/denylist-server/install-denylist-methods.sh": {
+      "sha256": "16aaf933aade19bf2c3c35940d509049a80693dfb60fa6325ad20463aa47b211",
+      "bytes": 9116
+    },
+    "scripts/denylist_remote.py": {
+      "sha256": "ce8ac09e90bb53a4d4e5f5b0b3dd2486713eb8dc486f4fb55db232ac245e9816",
+      "bytes": 10416
+    },
+    "scripts/denylistctl.py": {
+      "sha256": "7a83c638a2c9b34671cfb287ebac4f99c86250d2b60e00e88b39cf70b9e0131a",
+      "bytes": 54497
+    },
+    "scripts/resolve_denylist_policy.py": {
+      "sha256": "c89e280d7595105c1018162653dfd59086e1ece7df18ee98abc81b7b58967e7a",
+      "bytes": 6293
+    },
+    "scripts/stun_endpoints.py": {
+      "sha256": "d6799fb3b18f3efd332e302a6ea7cf4f72fb5268efc4077a318df410b8c05073",
+      "bytes": 39544
+    },
+    "scripts/stun_runtime.py": {
+      "sha256": "409970af95bb83d725aca66772cf47336555224b3bd259a9c072b4472cebde00",
+      "bytes": 57964
+    },
+    "scripts/stun_runtime_bundle.py": {
+      "sha256": "aa4e5a30596420cdfd791f1b6ba7bb19c1bed8df7c479a361e14241d0383ffda",
+      "bytes": 14064
+    },
+    "scripts/stun_update.py": {
+      "sha256": "465f28cf443f13dded19da22a244fd581cc80d6052825934624105255607d0ff",
+      "bytes": 39480
+    }
+  }
+}

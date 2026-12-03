@@ -1,0 +1,9 @@
+{
+  "schema": "vpn-stun-endpoint-candidate-catalog/v1",
+  "status": "proposed_not_activated",
+  "version": "0.1.0",
+  "endpoints": [
+    {"id": "stun:myip.addr.tools:udp:3478", "canonical_source_id": "domain-suffix:addr.tools", "qname": "myip.addr.tools", "transport": "udp", "port": 3478},
+    {"id": "stun:stun.l.google.com:udp:19302", "canonical_source_id": "domain-suffix:stun.l.google.com", "qname": "stun.l.google.com", "transport": "udp", "port": 19302}
+  ]
+}

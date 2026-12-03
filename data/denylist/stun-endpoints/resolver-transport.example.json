@@ -1,0 +1,6 @@
+{
+  "resolver_transport": {
+    "google": {"mode": "ip_san", "connect_ip": "8.8.8.8"},
+    "cloudflare": {"mode": "ip_san", "connect_ip": "1.1.1.1"}
+  }
+}

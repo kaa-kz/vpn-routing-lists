@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily independent STUN health report
+
+[Timer]
+OnCalendar=*-*-* 00:00:00 UTC
+Persistent=true
+AccuracySec=1s
+Unit=@UNIT_PREFIX@-health.service
+
+[Install]
+WantedBy=timers.target

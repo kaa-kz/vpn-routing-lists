@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vpn-denylist-server-overlay/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "overlay_id",
+    "overlay_version",
+    "server_id",
+    "base_global_policy_id",
+    "base_global_policy_version",
+    "enable_rule_ids",
+    "disable_rule_ids",
+    "reason"
+  ],
+  "properties": {
+    "schema": {
+      "const": "vpn-denylist-server-overlay/v1"
+    },
+    "overlay_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "overlay_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "server_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "base_global_policy_id": {
+      "type": "string"
+    },
+    "base_global_policy_version": {
+      "type": "string"
+    },
+    "enable_rule_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "disable_rule_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 3
+    },
+    "approved_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approved_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

@@ -1,19 +1,19 @@
 name: Client bundle smoke
 
-# smoke revision 5: validate managed bundle plus full HAPP/Shadowrocket profiles
 on:
   push:
-    branches:
-      - build-ru-blocked-server-allow-20260826
+    branches: [build-ru-blocked-server-allow-20260826]
     paths:
       - '.github/workflows/client-bundle-smoke.yml'
+      - 'canonical/server-block/**'
       - 'scripts/build_client_bundle.go'
       - 'scripts/client_bundle_orchestrator.py'
-      - 'scripts/build_full_client_profiles.py'
-      - 'config/client-category-policy.json'
+      - 'scripts/build_compact_release.py'
+      - 'scripts/build_shadowrocket_rulesets.py'
+      - 'config/client-*.json'
       - 'config/happ-base-template.json'
       - 'config/shadowrocket-base-template.conf'
-      - 'canonical/server-block/**'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,8 +23,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: build-ru-blocked-server-allow-20260826
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -32,99 +30,49 @@ jobs:
         with:
           go-version: '1.25.12'
           cache: false
-
-      - name: Validate SERVER_BLOCK 2.5.1 canonical source
+      - name: Verify canonical source and pinned previous client input
         shell: bash
         run: |
           set -euo pipefail
-          test "$(cat canonical/server-block/LATEST)" = "2.5.1"
-          cat canonical/server-block/versions/2.5.1/domains-*.txt > /tmp/server-domains.txt
-          test "$(wc -l < /tmp/server-domains.txt | tr -d ' ')" = "995"
-          test "$(cut -f2 /tmp/server-domains.txt | sort -u | wc -l | tr -d ' ')" = "995"
-          echo "a57e8bf545a57e34ec8a1536da7aef18267145c4b01b979aec26ebc4a047f8ca  /tmp/server-domains.txt" | sha256sum -c -
-          test "$(wc -l < canonical/server-block/versions/2.5.1/ipv4.txt | tr -d ' ')" = "7"
-
-      - name: Build real managed client bundle without publishing
-        shell: bash
-        run: |
-          set -euo pipefail
-          RUN_ID="smoke-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          echo "SMOKE_RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
-          python scripts/client_bundle_orchestrator.py --ru-mode existing --run-id "$RUN_ID"
-
-      - name: Build full HAPP and Shadowrocket profiles
-        shell: bash
-        run: |
-          set -euo pipefail
-          OUT="runs/client-bundles/$SMOKE_RUN_ID/output"
-          mkdir -p "$OUT/profiles"
-          python scripts/build_full_client_profiles.py \
-            --version-name 2-5-1 \
-            --managed-shadowrocket "$OUT/shadowrocket-routing.conf" \
-            --server-block-dir canonical/server-block/versions/2.5.1 \
-            --shadow-output "$OUT/profiles/shadowrocket.conf" \
-            --happ-output "$OUT/profiles/happ.txt" \
-            --manifest-output "$OUT/profiles/manifest.json" \
-            --timestamp 1788432000
-
-      - name: Validate managed and full outputs
-        shell: bash
-        run: |
-          set -euo pipefail
-          OUT="runs/client-bundles/$SMOKE_RUN_ID/output"
-          test -s "$OUT/geosite.dat"
-          test -s "$OUT/shadowrocket-routing.conf"
-          test -s "$OUT/manifest.json"
-          test -s "$OUT/profiles/shadowrocket.conf"
-          test -s "$OUT/profiles/happ.txt"
-          test -s "$OUT/profiles/manifest.json"
           python - <<'PY'
-          import base64, json, os
-          from pathlib import Path
-          out = Path('runs/client-bundles') / os.environ['SMOKE_RUN_ID'] / 'output'
-          m = json.loads((out/'manifest.json').read_text())
-          assert m['server_block_version'] == '2.5.1', m
-          assert m['server_block_domains'] == 995, m
-          assert m['server_block_ipv4'] == 7, m
-          assert m['ru_blocked_cleaned'] == 15759, m
-          assert m['runet_source_categories'] == 1543, m
-          assert m['happ_output_categories'] == 1545, m
-
-          managed = (out/'shadowrocket-routing.conf').read_text()
-          assert managed.index('DOMAIN,003.su,PROXY') < managed.index('# SERVER_BLOCK -> DIRECT')
-          assert managed.index('# geosite:meta -> PROXY') < managed.index('# SERVER_BLOCK -> DIRECT')
-          assert managed.index('# geosite:telegram -> PROXY') < managed.index('# SERVER_BLOCK -> DIRECT')
-          assert managed.index('# geosite:youtube -> PROXY') < managed.index('# SERVER_BLOCK -> DIRECT')
-          assert managed.index('# SERVER_BLOCK -> DIRECT') < managed.index('# geosite:category-bank-ru -> DIRECT')
-          assert managed.index('# SERVER_BLOCK -> DIRECT') < managed.index('# geosite:category-ru -> DIRECT')
-
-          full = (out/'profiles/shadowrocket.conf').read_text()
-          assert full.startswith('# Shadowrocket: 2-5-1\n# Canonical client policy version: 2-5-1\n')
-          assert 'denylist release 2.4.1' not in full.lower()
-          assert 'sub-kek/shadowrocket-lists' not in full
-          assert full.index('DOMAIN,003.su,PROXY') < full.index('DOMAIN-SUFFIX,ru,DIRECT')
-          assert full.index('DOMAIN-SUFFIX,meta.com,PROXY') < full.index('DOMAIN-SUFFIX,ru,DIRECT')
-          assert 'FINAL,PROXY' in full
-
-          uri=(out/'profiles/happ.txt').read_text().strip()
-          assert uri.startswith('happ://routing/add/')
-          h=json.loads(base64.b64decode(uri.split('happ://routing/add/',1)[1]).decode())
-          assert h['Name']=='2-5-1'
-          assert h['Geositeurl']=='https://raw.githubusercontent.com/kaa-kz/vpn-routing-lists/client/geosite.dat'
-          assert h['RouteOrder']=='block-proxy-direct'
-          for x in ('geosite:ru-blocked-cleaned','geosite:meta','geosite:telegram','geosite:youtube'):
-              assert x in h['ProxySites']
-          for x in ('geosite:server-blocklist','geosite:category-bank-ru','geosite:category-ru'):
-              assert x in h['DirectSites']
-          for ip in ('104.26.12.205/32','13.248.238.56/32','208.95.112.1/32','213.180.193.115/32','3.33.133.5/32','34.160.111.145/32','99.84.152.115/32'):
-              assert ip in h['DirectIp']
-          print(json.dumps({'managed':m,'happ_name':h['Name'],'happ_direct_sites':len(h['DirectSites']),'happ_proxy_sites':len(h['ProxySites'])},indent=2))
+          import json,hashlib,pathlib,urllib.request
+          P=pathlib.Path; sha=lambda b:hashlib.sha256(b).hexdigest()
+          s=json.loads(P('config/client-release-2.7.0.json').read_text());v=s['version']
+          assert P('canonical/server-block/LATEST').read_text().strip()==v
+          d=P('canonical/server-block/versions')/v;m=json.loads((d/'manifest.json').read_text())
+          b=b''.join((d/p).read_bytes() for p in m['domain_parts'])
+          assert sha(b)==m['domain_source_sha256'] and len(b.splitlines())==m['domain_suffix_count']==1009
+          assert len(set(b.splitlines()))==1009
+          assert len((d/'ipv4.txt').read_text().splitlines())==m['ipv4_cidr_count']==7
+          for name,digest in m['files'].items(): assert sha((d/name).read_bytes())==digest
+          url='https://raw.githubusercontent.com/kaa-kz/vpn-routing-lists/'+s['baseline_client_commit']+'/geosite.dat'
+          b=urllib.request.urlopen(url,timeout=180).read();assert sha(b)==s['baseline_geosite_sha256']
+          P('/tmp/previous-geosite.dat').write_bytes(b)
           PY
-          git diff --exit-code -- generated/clients
-
+      - name: Build with existing generators without publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/client_bundle_orchestrator.py --ru-mode existing --server-version 2.7.0 --run-id ci-2.7.0 --runet-geosite /tmp/previous-geosite.dat
+          OUT=runs/client-bundles/ci-2.7.0/output
+          python scripts/build_shadowrocket_rulesets.py --managed "$OUT/shadowrocket-routing.conf" --output-dir "$OUT/compact" --manifest-output "$OUT/rulesets-manifest.json"
+          STAMP=$(python -c "import json;print(json.load(open('config/client-release-2.7.0.json'))['timestamp'])")
+          python scripts/build_compact_release.py --managed "$OUT/shadowrocket-routing.conf" --out "$OUT/compact" --version 2.7.0 --server-block-dir canonical/server-block/versions/2.7.0 --timestamp "$STAMP"
+          cp "$OUT/geosite.dat" "$OUT/compact/geosite.dat"
+      - name: Match every approved client byte
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json,hashlib,pathlib
+          P=pathlib.Path;s=json.loads(P('config/client-release-2.7.0.json').read_text());d=P('runs/client-bundles/ci-2.7.0/output/compact')
+          for name,digest in s['expected'].items():
+              actual=hashlib.sha256((d/name).read_bytes()).hexdigest()
+              assert actual==digest,(name,actual,digest)
+          print('PASS: all ten approved client files match; no publication performed')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: client-bundle-smoke-${{ github.run_id }}
-          path: runs/client-bundles/${{ env.SMOKE_RUN_ID }}/
+          name: client-bundle-2.7.0
+          path: runs/client-bundles/ci-2.7.0/output/
           retention-days: 14

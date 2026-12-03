@@ -1,0 +1,86 @@
+[
+  {
+    "type": "domain-suffix",
+    "value": "browserleaks.io",
+    "source": "ip-detection-research.json",
+    "status": "candidate_only_pending_user_activation"
+  },
+  {
+    "type": "domain-suffix",
+    "value": "vpnleakcheck.com",
+    "source": "ip-detection-research.json",
+    "status": "candidate_only_pending_user_activation"
+  },
+  {
+    "type": "domain-suffix",
+    "value": "ipdet.app",
+    "source": "ip-detection-research.json",
+    "status": "candidate_only_pending_user_activation"
+  },
+  {
+    "type": "domain-suffix",
+    "value": "12ce.com",
+    "source": "ip-detection-research.json",
+    "status": "candidate_only_pending_user_activation"
+  },
+  {
+    "type": "domain-suffix",
+    "value": "ip-lookup.net",
+    "source": "ip-detection-research.json",
+    "status": "candidate_only_pending_user_activation"
+  },
+  {
+    "type": "domain-suffix",
+    "value": "dnsleak.pwnsy.com",
+    "source": "ip-detection-research.json",
+    "status": "candidate_only_pending_user_activation"
+  },
+  {
+    "type": "domain-suffix",
+    "value": "avito.com",
+    "source": "ru-ecosystem-research.json",
+    "status": "candidate_only_pending_user_activation"
+  },
+  {
+    "type": "domain-suffix",
+    "value": "avito.tech",
+    "source": "ru-ecosystem-research.json",
+    "status": "candidate_only_pending_user_activation"
+  },
+  {
+    "type": "domain-suffix",
+    "value": "vigo.tech",
+    "source": "ru-ecosystem-research.json",
+    "status": "candidate_only_pending_user_activation"
+  },
+  {
+    "type": "domain-suffix",
+    "value": "shedevrum.com",
+    "source": "ru-ecosystem-research.json",
+    "status": "candidate_only_pending_user_activation"
+  },
+  {
+    "type": "domain-suffix",
+    "value": "yadi.sk",
+    "source": "ru-ecosystem-research.json",
+    "status": "candidate_only_pending_user_activation"
+  },
+  {
+    "type": "domain-suffix",
+    "value": "yandex.market",
+    "source": "ru-ecosystem-research.json",
+    "status": "candidate_only_pending_user_activation"
+  },
+  {
+    "type": "domain-suffix",
+    "value": "yandex.taxi",
+    "source": "ru-ecosystem-research.json",
+    "status": "candidate_only_pending_user_activation"
+  },
+  {
+    "type": "domain-suffix",
+    "value": "vtb.com",
+    "source": "ru-ecosystem-research.json",
+    "status": "candidate_only_pending_user_activation"
+  }
+]

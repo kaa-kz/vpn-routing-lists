@@ -1,0 +1,16 @@
+[Unit]
+Description=Report daily STUN evidence, refresh and owned layer health
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0077
+ExecStart=/usr/bin/python3 @INSTALL_ROOT@/scripts/stun_update.py --config @CONFIG_PATH@ --config-sha256 @CONFIG_SHA256@ health
+TimeoutStartSec=90
+@NAMESPACE_DIRECTIVE@
+StandardOutput=journal
+StandardError=journal
+LogRateLimitIntervalSec=1h
+LogRateLimitBurst=120

@@ -1,0 +1,23 @@
+{
+  "name": "SERVER_BLOCK",
+  "version": "2.7.0",
+  "created_at": "2026-12-03",
+  "domain_suffix_count": 1009,
+  "ipv4_cidr_count": 7,
+  "total_rules": 1016,
+  "domain_source_sha256": "e1148a5cf7809a1d8bc272fa1b1774921b1a556ddba8eb8f46ecb31964f9a61c",
+  "domain_parts": [
+    "domains-01.txt",
+    "domains-02.txt",
+    "domains-03.txt",
+    "domains-04.txt"
+  ],
+  "ipv4_file": "ipv4.txt",
+  "files": {
+    "domains-01.txt": "131c3b8f263909a075b408da70d5689a5e0ef43971636fa42dfebf2361ae41c0",
+    "domains-02.txt": "4169d53436eeb9370dc7e2a1bc5c814bdb3efe23ea070188c65e0a2f340fd0a6",
+    "domains-03.txt": "96f602db448542461ffed82c1eeb0516144b8e3e8afd6432bb6b488189b16fff",
+    "domains-04.txt": "03a32c9968f7150adaaa5338cdf536d1f8998bf02a23523aa03325d1dbb3b2ce",
+    "ipv4.txt": "757f947ac526fbcba828d3569f1510ddcbbf60e9e8b59b6070257e12d1ee218a"
+  }
+}

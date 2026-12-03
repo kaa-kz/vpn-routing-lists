@@ -30,7 +30,8 @@
         "geosite:meta",
         "geosite:telegram",
         "geosite:youtube",
-        "geosite:netflix"
+        "geosite:netflix",
+        "domain:2ip.io"
     ],
     "RemoteDNSDomain": "https://freedns.controld.com/p0",
     "RemoteDNSIP": "76.76.2.11",

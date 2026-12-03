@@ -1,0 +1,25 @@
+{
+  "schema": "vpn-denylist-local-acceptance-plan/v1",
+  "server_id": "common",
+  "status": "planned_not_run_user_selected_test_scope",
+  "allowed_https": [
+    "2ip.ru",
+    "www.2ip.ru",
+    "speedtest.net"
+  ],
+  "denied_https": [
+    "who.is",
+    "iphey.com",
+    "check-host.cc"
+  ],
+  "additional_denied_https": [
+    "yango.africa",
+    "yandex.kz",
+    "yandex.co.il"
+  ],
+  "requirements": [
+    "Run through every audited common VPN path after staged activation.",
+    "For Method 3, repeat deny checks with fixed destination IP plus SNI so DNS is absent from the proof.",
+    "Verify VPN health, control plane and cover site, then activate persistence only after all checks pass."
+  ]
+}

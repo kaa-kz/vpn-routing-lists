@@ -1,0 +1,16 @@
+[Unit]
+Description=Recover pending or remove expired owned STUN layer and report gaps
+After=@UNIT_PREFIX@-boot.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0077
+ExecStart=/usr/bin/python3 @INSTALL_ROOT@/scripts/stun_runtime.py --config @CONFIG_PATH@ --config-sha256 @CONFIG_SHA256@ expire
+TimeoutStartSec=90
+@NAMESPACE_DIRECTIVE@
+StandardOutput=null
+StandardError=journal
+LogRateLimitIntervalSec=1h
+LogRateLimitBurst=120

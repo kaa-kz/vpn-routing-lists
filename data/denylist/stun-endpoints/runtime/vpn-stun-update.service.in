@@ -1,0 +1,21 @@
+[Unit]
+Description=Collect and refresh approved STUN endpoints without AI
+Wants=network-online.target
+After=network-online.target @UNIT_PREFIX@-boot.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0077
+ExecStart=/usr/bin/python3 @INSTALL_ROOT@/scripts/stun_update.py --config @CONFIG_PATH@ --config-sha256 @CONFIG_SHA256@ run
+TimeoutStartSec=90
+CPUQuota=40%
+@NAMESPACE_DIRECTIVE@
+StandardOutput=null
+StandardError=journal
+LogRateLimitIntervalSec=1h
+LogRateLimitBurst=120
+
+[Install]
+WantedBy=multi-user.target

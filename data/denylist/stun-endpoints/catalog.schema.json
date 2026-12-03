@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Explicitly approved STUN service selectors",
+  "type": "object",
+  "required": ["schema", "status", "version", "endpoints"],
+  "properties": {
+    "schema": {"const": "vpn-stun-endpoint-candidate-catalog/v1"},
+    "status": {"const": "proposed_not_activated"},
+    "version": {"type": "string"},
+    "endpoints": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"type": "object", "required": ["id", "canonical_source_id", "qname", "transport", "port"], "additionalProperties": false, "properties": {"id": {"type": "string"}, "canonical_source_id": {"type": "string"}, "qname": {"type": "string"}, "transport": {"const": "udp"}, "port": {"type": "integer", "minimum": 1, "maximum": 65535}}}}
+  },
+  "$comment": "Adding or changing any selector changes the catalog SHA256 and requires an explicitly approved pinned policy. Canonical BLOCK source membership and ALLOW/admin exclusions are checked by the compiler."
+}
